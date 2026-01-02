@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesajım Var</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+}
+
+#soz {
+    color: white;
+    font-size: 26px;
+    text-align: center;
+    transition: opacity 0.8s ease;
+}
+
+.fade-out {
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="soz">Gözlerin huzur</div>
+
+<script>
+const sozler = [
+    "Gözlerin huzur",
+    "Seni düşünmek güzel şey",
+    "Günün en güzel kısmı sensin",
+    "İyi ki varsın ❤️"
+];
+
+let index = 0;
+const sozEl = document.getElementById("soz");
+
+setInterval(() => {
+    sozEl.classList.add("fade-out");
+
+    setTimeout(() => {
+        index = (index + 1) % sozler.length;
+        sozEl.innerText = sozler[index];
+        sozEl.classList.remove("fade-out");
+    }, 800);
+
+}
